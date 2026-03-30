@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #121212;
+  --foreground: #F5F5F5;
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+  --primary: #D4AF37;
+  --primary-hover: #996515;
+  --secondary: #2C2C2C;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+}
+
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+  }
+}
+
+.glass-morphism {
+  background: rgba(44, 44, 44, 0.4);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+.luxury-button {
+  @apply relative overflow-hidden transition-all duration-300 text-white;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+}
+
+.luxury-button:hover {
+  @apply shadow-[0_0_20px_rgba(212,175,55,0.4)]; /* Fallback shadow */
+  box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.4);
+  filter: brightness(1.1);
+}
+
+.property-card-hover {
+  @apply transition-transform duration-500;
+}
+
+.property-card-hover:hover {
+  transform: translateY(-8px);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #121212;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 10px;
+}
